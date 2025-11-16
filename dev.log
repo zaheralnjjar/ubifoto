@@ -1,0 +1,57 @@
+[33m[nodemon] 3.1.11[39m
+[33m[nodemon] to restart at any time, enter `rs`[39m
+[33m[nodemon] watching path(s): src/**/*[39m
+[33m[nodemon] watching extensions: ts,tsx,js,jsx[39m
+[32m[nodemon] starting `next dev -p 3000`[39m
+   ▲ Next.js 15.3.5
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.3.1:3000
+
+ ✓ Starting...
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+ ✓ Ready in 1128ms
+ ○ Compiling / ...
+ ✓ Compiled / in 2.7s (912 modules)
+ GET / 200 in 2867ms
+ ✓ Compiled /api/parking in 207ms (901 modules)
+Failed to fetch parking locations: Error [PrismaClientInitializationError]: 
+Invalid `prisma.parkingLocation.findMany()` invocation:
+
+
+error: Environment variable not found: DATABASE_URL.
+  -->  schema.prisma:13
+   | 
+12 |   provider = "sqlite"
+13 |   url      = env("DATABASE_URL")
+   | 
+
+Validation Error Count: 1
+    at <unknown> (-->  schema.prisma:13)
+    at async GET (src/app/api/parking/route.ts:6:22)
+  4 | export async function GET() {
+  5 |   try {
+> 6 |     const locations = await db.parkingLocation.findMany({
+    |                      ^
+  7 |       orderBy: {
+  8 |         updatedAt: 'desc'
+  9 |       } {
+  clientVersion: '6.19.0',
+  errorCode: undefined,
+  retryable: undefined
+}
+ GET /api/parking 500 in 915ms
+ ✓ Compiled /api/geocoding in 153ms (906 modules)
+Geocoding error: Error: Configuration file not found or invalid. Please create .z-ai-config in your project, home directory, or /etc.
+    at async POST (src/app/api/geocoding/route.ts:37:16)
+  35 |     }
+  36 |
+> 37 |     const zai = await ZAI.create();
+     |                ^
+  38 |
+  39 |     // Use web search to get location information
+  40 |     const searchQuery = `What is the address at coordinates ${latitude}, ${longitude}? Reverse geocoding location information city country`;
+ POST /api/geocoding 500 in 201ms
